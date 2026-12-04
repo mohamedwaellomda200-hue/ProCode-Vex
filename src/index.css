@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  code, pre, textarea.code-input, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Eye-friendly custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Luminous Glossy Button System */
+.btn-glossy {
+  position: relative;
+  overflow: hidden;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-glossy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(0, 0, 0, 0.04) 100%);
+  pointer-events: none;
+}
+
+.btn-glossy:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn-glossy:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-glossy-emerald {
+  background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
+  color: #ffffff;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 18px -4px rgba(16, 185, 129, 0.48);
+}
+
+.btn-glossy-sky {
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  color: #ffffff;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 16px -4px rgba(14, 165, 233, 0.42);
+}
+
+.btn-glossy-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  border: 1px solid rgba(252, 211, 77, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 16px -4px rgba(245, 158, 11, 0.4);
+}
+
+.btn-glossy-purple {
+  background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
+  color: #ffffff;
+  border: 1px solid rgba(216, 180, 254, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 18px -4px rgba(147, 51, 234, 0.45);
+}
+
+.btn-glossy-surface {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px -1px rgba(15, 23, 42, 0.08);
+}
+
+.dark .btn-glossy-surface {
+  background: linear-gradient(180deg, #1e293b 0%, #131c2e 100%);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px -2px rgba(2, 6, 23, 0.45);
+}
+
+.btn-glossy-surface:hover:not(:disabled) {
+  border-color: rgba(20, 184, 166, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-glossy {
+    transition: none;
+  }
+  .btn-glossy:hover:not(:disabled),
+  .btn-glossy:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Eye-Care Syntax Highlighting — Light Mode */
+.code-highlight {
+  color: #1e293b;
+}
+
+.code-highlight .token.comment,
+.code-highlight .token.prolog,
+.code-highlight .token.doctype,
+.code-highlight .token.cdata {
+  color: #64748b;
+  font-style: italic;
+}
+
+.code-highlight .token.punctuation {
+  color: #475569;
+}
+
+.code-highlight .token.property,
+.code-highlight .token.tag,
+.code-highlight .token.constant,
+.code-highlight .token.symbol,
+.code-highlight .token.deleted {
+  color: #0f766e;
+}
+
+.code-highlight .token.boolean,
+.code-highlight .token.number {
+  color: #b45309;
+}
+
+.code-highlight .token.selector,
+.code-highlight .token.attr-name,
+.code-highlight .token.string,
+.code-highlight .token.char,
+.code-highlight .token.builtin,
+.code-highlight .token.inserted {
+  color: #15803d;
+}
+
+.code-highlight .token.operator,
+.code-highlight .token.entity,
+.code-highlight .token.url {
+  color: #0369a1;
+}
+
+.code-highlight .token.atrule,
+.code-highlight .token.attr-value,
+.code-highlight .token.keyword {
+  color: #4338ca;
+  font-weight: 500;
+}
+
+.code-highlight .token.function,
+.code-highlight .token.class-name {
+  color: #0284c7;
+}
+
+.code-highlight .token.regex,
+.code-highlight .token.important,
+.code-highlight .token.variable {
+  color: #b91c1c;
+}
+
+/* Eye-Care Syntax Highlighting — Dark Mode (Nordic Slate, Soft Contrast) */
+.dark .code-highlight {
+  color: #e2e8f0;
+}
+
+.dark .code-highlight .token.comment,
+.dark .code-highlight .token.prolog,
+.dark .code-highlight .token.doctype,
+.dark .code-highlight .token.cdata {
+  color: #64748b;
+  font-style: italic;
+}
+
+.dark .code-highlight .token.punctuation {
+  color: #94a3b8;
+}
+
+.dark .code-highlight .token.property,
+.dark .code-highlight .token.tag,
+.dark .code-highlight .token.constant,
+.dark .code-highlight .token.symbol,
+.dark .code-highlight .token.deleted {
+  color: #5eead4;
+}
+
+.dark .code-highlight .token.boolean,
+.dark .code-highlight .token.number {
+  color: #fbbf24;
+}
+
+.dark .code-highlight .token.selector,
+.dark .code-highlight .token.attr-name,
+.dark .code-highlight .token.string,
+.dark .code-highlight .token.char,
+.dark .code-highlight .token.builtin,
+.dark .code-highlight .token.inserted {
+  color: #86efac;
+}
+
+.dark .code-highlight .token.operator,
+.dark .code-highlight .token.entity,
+.dark .code-highlight .token.url {
+  color: #7dd3fc;
+}
+
+.dark .code-highlight .token.atrule,
+.dark .code-highlight .token.attr-value,
+.dark .code-highlight .token.keyword {
+  color: #a5b4fc;
+  font-weight: 500;
+}
+
+.dark .code-highlight .token.function,
+.dark .code-highlight .token.class-name {
+  color: #38bdf8;
+}
+
+.dark .code-highlight .token.regex,
+.dark .code-highlight .token.important,
+.dark .code-highlight .token.variable {
+  color: #fda4af;
+}
+
+/* Warm Eye-Comfort Sepia Tint Overlay */
+.eye-comfort-filter {
+  filter: sepia(0.14) saturate(0.92) brightness(0.97);
+}

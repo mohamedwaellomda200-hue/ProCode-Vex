@@ -1,0 +1,14 @@
+{
+  "python": {
+    "languageId": "python",
+    "languageName": "Python",
+    "runtimeVersion": "Python 3.11.2",
+    "packages": [
+      "python3-stdlib",
+      "polyglot_game",
+      "pygame-canvas-bridge"
+    ],
+    "gameEngineReady": true,
+    "installedAt": "2026-12-04T00:43:28.674Z"
+  }
+}

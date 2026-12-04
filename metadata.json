@@ -1,0 +1,6 @@
+{
+  "name": "مختبر الأكواد السحابي — Polyglot Studio",
+  "description": "بيئة تطوير وتشغيل سكريبتات متكاملة تدعم 70 لغة برمجة مع وحدة تحكم تفاعلية، تصحيح أخطاء ذكي، ومعاينة حية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
